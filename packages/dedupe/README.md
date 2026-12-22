@@ -30,6 +30,8 @@ bunx bunlock-dedupe /path/to/bun.lock --fix
 After `--fix`, run `bun install` once to let Bun normalize canonical lockfile key placement.
 This extra rewrite is expected for now; see GitHub issue [Match Bun canonical key placement](https://github.com/IlyaSemenov/bunlock-tools/issues/10).
 
+`bunlock-dedupe` runs on Node.js 24 or newer and Bun 1.4 or newer.
+
 ## What each mode does
 
 **No flags** — scans the lockfile and shows packages where deduplication is possible.

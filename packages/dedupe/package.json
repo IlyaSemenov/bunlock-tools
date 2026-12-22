@@ -43,5 +43,9 @@
     "bunlock-lockfile": "workspace:*",
     "publint": "catalog:",
     "tsdown": "catalog:"
+  },
+  "engines": {
+    "bun": ">=1.4",
+    "node": ">=24"
   }
 }
