@@ -15,6 +15,19 @@ describe("CLI flags", () => {
       expect(await new Response(proc.stderr).text()).toContain("cannot be combined")
     },
   )
+
+  test.each(["--fix", "--update", "--repair", "--clear-cache"])(
+    "--check rejects %s",
+    async flag => {
+      const proc = Bun.spawn(["bun", "src/cli.ts", "--check", flag], {
+        stdout: "pipe",
+        stderr: "pipe",
+      })
+      expect(await proc.exited).toBe(1)
+      expect(await new Response(proc.stderr).text()).toContain("cannot be combined")
+    },
+  )
+
   test("--offline without --update exits with error", async () => {
     const proc = Bun.spawn(["bun", "src/cli.ts", "--offline"], {
       stdout: "pipe",
@@ -55,6 +68,44 @@ describe("CLI flags", () => {
     const exitCode = await proc.exited
     expect(exitCode).not.toBe(0)
     expect(stderr).toContain("--refresh cannot be used with --offline")
+  })
+})
+
+describe("--check", () => {
+  async function runCli(...args: string[]) {
+    const proc = Bun.spawn(["bun", "src/cli.ts", ...args], { stdout: "pipe", stderr: "pipe" })
+    const [stdout, stderr, exitCode] = await Promise.all([
+      new Response(proc.stdout).text(),
+      new Response(proc.stderr).text(),
+      proc.exited,
+    ])
+    return { stdout, stderr, exitCode }
+  }
+
+  test.each([
+    ["fixable duplicates", "basic", 1],
+    ["only unreachable entries to remove", "already-deduped-optional-peer-orphan", 1],
+    ["only duplicates that cannot be deduped", "prerelease-ranges", 0],
+    ["no duplicates", "git-package-dependencies", 0],
+  ])(
+    "%s (%s): prints the usual report and exits with code %i",
+    async (_, fixtureName, checkExitCode) => {
+      const lockPath = path.resolve("test/fixtures", fixtureName, "bun.lock")
+      const original = readFileSync(lockPath, "utf8")
+      const report = await runCli(lockPath)
+      expect(report).toMatchObject({ stderr: "", exitCode: 0 })
+      expect(await runCli(lockPath, "--check")).toEqual({ ...report, exitCode: checkExitCode })
+      expect(readFileSync(lockPath, "utf8")).toBe(original)
+    },
+  )
+
+  test("--all shows duplicates that cannot be deduped without failing on them", async () => {
+    const lockPath = path.resolve("test/fixtures/prerelease-ranges/bun.lock")
+
+    const report = await runCli(lockPath, "--all")
+    expect(report).toMatchObject({ stderr: "", exitCode: 0 })
+    expect(report.stdout).toContain("❌")
+    expect(await runCli(lockPath, "--check", "--all")).toEqual(report)
   })
 })
 

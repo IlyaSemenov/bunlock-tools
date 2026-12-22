@@ -28,12 +28,14 @@ const commandName = "bunlock-dedupe"
 
 function printUsage(): void {
   console.log(`${commandName} [path] [--all] [--fix] [--update [--offline|--refresh]]`)
+  console.log(`${commandName} [path] --check [--all]`)
   console.log(`${commandName} --clear-cache`)
   console.log(`${commandName} [path] --repair [--fix] [--refresh]`)
   console.log("")
   console.log("Analyze duplicate bun.lock sub-dependencies.")
   console.log("Use --all to also show packages that cannot be deduped.")
   console.log("Use --fix to rewrite dedupe-compatible entries.")
+  console.log("Use --check to exit with code 1 when --fix would change the lockfile.")
   console.log("Use --update to find intermediate dep updates that unlock deduplication.")
   console.log("Use --update --offline to analyze only the local bun cache.")
   console.log("Use --update --refresh to revalidate cached registry data.")
@@ -52,6 +54,7 @@ async function run(): Promise<void> {
   let values: {
     fix: boolean
     all: boolean
+    check: boolean
     help: boolean
     update: boolean
     repair: boolean
@@ -73,6 +76,10 @@ async function run(): Promise<void> {
           default: false,
         },
         all: {
+          type: "boolean",
+          default: false,
+        },
+        check: {
           type: "boolean",
           default: false,
         },
@@ -124,6 +131,7 @@ async function run(): Promise<void> {
     if (
       positionals.length > 0 ||
       values.all ||
+      values.check ||
       values.fix ||
       values.update ||
       values.repair ||
@@ -135,6 +143,10 @@ async function run(): Promise<void> {
     const cacheDir = await clearRegistryCache()
     console.log(`Cleared registry cache at ${cacheDir}.`)
     return
+  }
+
+  if (values.check && (values.fix || values.update || values.repair)) {
+    fail("--check cannot be combined with --fix, --update, or --repair")
   }
 
   if (values.repair && (values.update || values.all || values.offline)) {
@@ -236,6 +248,10 @@ async function run(): Promise<void> {
         includeUnfixable: values.all,
       }),
     )
+    if (values.check && dedupeResult.changed) {
+      // Unlike `process.exit()`, this lets a report written to a pipe flush before the process ends.
+      process.exitCode = 1
+    }
     return
   }
 

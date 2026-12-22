@@ -12,6 +12,7 @@ Run in any directory with a `bun.lock` file:
 bunx bunlock-dedupe                     # show fixable duplicates
 bunx bunlock-dedupe --all               # show all duplicates, including unfixable
 bunx bunlock-dedupe --fix               # rewrite the lockfile
+bunx bunlock-dedupe --check             # fail if --fix would change the lockfile
 bunx bunlock-dedupe --update            # find updates that unlock deduplication
 bunx bunlock-dedupe --update --fix      # apply those updates and dedupe
 bunx bunlock-dedupe --update --refresh  # revalidate cached registry data
@@ -40,6 +41,10 @@ Marks the version that will be kept (`✅`), the versions that can be upgraded t
 **`--all`** — also shows packages that cannot be deduped (marked `❌`), for the full picture.
 
 **`--fix`** — rewrites the lockfile, upgrading every dedupe-compatible version to the highest version that all their semver ranges allow.
+
+**`--check`** — shows the same report as without flags, and exits with code 1 when `--fix` would change the lockfile, so that a CI job fails.
+The check also fails when the only change would be to remove unreachable entries.
+Duplicates that cannot be deduped do not fail the check.
 
 **`--update`** — scans for intermediate dependencies that block deduplication and checks the npm registry for newer compatible versions that would unlock it.
 Use `--update --fix` to apply suggested lockfile updates and dedupe the unlocked entries.
