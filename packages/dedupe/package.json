@@ -2,6 +2,8 @@
   "name": "bunlock-dedupe",
   "version": "1.10.1",
   "description": "Analyze and deduplicate bun.lock dependencies",
+  "homepage": "https://github.com/IlyaSemenov/bunlock-tools/tree/main/packages/dedupe#readme",
+  "bugs": "https://github.com/IlyaSemenov/bunlock-tools/issues",
   "license": "MIT",
   "author": "Ilya Semenov",
   "repository": {
@@ -17,10 +19,17 @@
     "README.md"
   ],
   "type": "module",
+  "sideEffects": [
+    "./dist/cli.mjs"
+  ],
+  "types": "./dist/index.d.mts",
   "exports": {
     ".": "./dist/index.mjs",
     "./cli": "./dist/cli.mjs",
     "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "build": "tsdown",
