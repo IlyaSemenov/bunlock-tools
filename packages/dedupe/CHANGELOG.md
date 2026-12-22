@@ -1,5 +1,11 @@
 # bunlock-dedupe
 
+## 1.11.0
+
+### Minor Changes
+
+- a892521: Require Node.js 24 or newer, or Bun 1.4 or newer.
+
 ## 1.10.1
 
 ### Patch Changes
