@@ -91,6 +91,7 @@ Describe the user-visible change.
 
 - Run package checks from that package's directory or use root scripts to check every workspace package.
 - Build and publish each package from its own directory.
+- Run `bun dedupe` after changing dependencies: the test workflow fails when `bun.lock` has duplicate versions.
 - Run the `types` script when public types, shared interfaces, or TypeScript configuration change.
 - Run the `test` script when behavior changes.
 - Run the `build` script when package exports, declarations, supported runtimes, or the bundling of `bunlock-lockfile` change.
