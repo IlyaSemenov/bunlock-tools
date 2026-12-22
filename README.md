@@ -7,17 +7,4 @@ Tools for Bun `bun.lock` files and workspaces.
 
 ## Development
 
-Install the tools of `mise.toml` with [mise](https://mise.jdx.dev), then the dependencies, from the repository root:
-
-```sh
-mise install
-bun install
-```
-
-Run the workspace checks:
-
-```sh
-bun run build
-bun run types
-bun run test
-```
+See [CONTRIBUTING.md](CONTRIBUTING.md).
