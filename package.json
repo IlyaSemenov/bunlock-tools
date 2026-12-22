@@ -24,11 +24,12 @@
     "check": "bun run types && bun run lint",
     "changeset": "changeset",
     "prepare": "lefthook install",
-    "version-packages": "changeset version && bun install --lockfile-only"
+    "release": "changesets-release"
   },
   "devDependencies": {
-    "@changesets/cli": "^2.31.1",
+    "@changesets/cli": "^3.2.0",
     "@ilyasemenov/oxc-config": "^0.1.3",
+    "changesets-release": "^2.4.1",
     "oxfmt": "^0.84.0",
     "oxlint": "^1.99.0"
   },
