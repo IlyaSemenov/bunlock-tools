@@ -1,5 +1,11 @@
 # bunlock-dedupe
 
+## 1.12.0
+
+### Minor Changes
+
+- 08e83ba: Add `--check`, which exits with code 1 when `--fix` would change the lockfile.
+
 ## 1.11.0
 
 ### Minor Changes

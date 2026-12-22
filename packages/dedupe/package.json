@@ -1,6 +1,6 @@
 {
   "name": "bunlock-dedupe",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "description": "Analyze and deduplicate bun.lock dependencies",
   "homepage": "https://github.com/IlyaSemenov/bunlock-tools/tree/main/packages/dedupe#readme",
   "bugs": "https://github.com/IlyaSemenov/bunlock-tools/issues",

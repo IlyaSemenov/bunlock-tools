@@ -14,7 +14,7 @@
     },
     "packages/dedupe": {
       "name": "bunlock-dedupe",
-      "version": "1.11.0",
+      "version": "1.12.0",
       "bin": {
         "bunlock-dedupe": "./dist/cli.mjs",
       },
