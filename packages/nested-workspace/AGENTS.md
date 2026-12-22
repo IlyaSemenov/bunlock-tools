@@ -24,7 +24,3 @@ CLI and API that embed a checkout of another Bun workspace repository into a sub
 ## Changesets
 
 - Before 1.0, use `minor` for breaking changes; starting with 1.0, use `major` and remove this rule.
-
-## Checks
-
-- Run the `build` script before tests in `tests/`: they import the package through its exports.
