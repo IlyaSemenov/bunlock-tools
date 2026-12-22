@@ -18,6 +18,7 @@ import {
   readManifestOverrides,
   renderLockfileOverrides,
   resolveDependencyLockKey,
+  splitLockKey,
   workspaceOverrideRequester,
 } from "bunlock-lockfile"
 
@@ -212,7 +213,7 @@ export function mergeLockfiles(lock: Lockfile, nestedLock: Lockfile, dir: string
     ...Object.values(nestedLock.workspaces).flatMap(workspace => workspace.name ?? []),
   ])
   const hostPackages = Object.entries(lock.packages).filter(
-    ([key]) => !nestedNames.has(splitPackageKey(key)[0]!),
+    ([key]) => !nestedNames.has(splitLockKey(key)[0]!),
   )
   const packages = { ...Object.fromEntries(hostPackages), ...nestedLock.packages }
   // Workspaces inside the nested directory come from the nested lockfile only, including removed ones.
@@ -344,7 +345,7 @@ function keepHostRootResolutions(
   // Nested lockfile keys of the merged entries that come from the nested lockfile, including the ones pinned below.
   const nestedKeys = new Map(
     Object.keys(nestedLock.packages)
-      .filter(key => !replaced.has(splitPackageKey(key)[0]!))
+      .filter(key => !replaced.has(splitLockKey(key)[0]!))
       .map(key => [key, key]),
   )
   // Each item pairs a dependent in the merged lockfile with its key in the nested lockfile.
@@ -492,11 +493,6 @@ export function satisfiesSpecifier(
 ): boolean {
   const requirement = getRequirement(lock, requester, dependency, specifier)
   return requirement === undefined || satisfies(entry, requirement)
-}
-
-/** Splits a lockfile package key into the package names of its nesting chain. */
-function splitPackageKey(key: string) {
-  return key.match(/(?:@[^/]+\/)?[^/]+/g) ?? []
 }
 
 /**
